@@ -6,6 +6,7 @@ from functools import lru_cache
 
 import pytest
 
+import wspt_constants as C
 import wspt_evaluation as ev
 
 
@@ -79,6 +80,22 @@ def test_setup_gap_numbers(setup_time, gap, tol):
 def test_setup_gap_grows_monotonically_with_the_setup_time():
     values = [ev.setup_gap(setup_time=s)["gap_mean"] for s in (0, 15, 30, 60)]
     assert values == sorted(values)
+
+
+def test_high_setup_preset_shows_spt_below_wspt_and_no_optimum():
+    """Preset „Hohe Rüstlast“ (Seed 40, 20 Aufträge, 60 Minuten): SPT liegt 11,4 % unter WSPT; ein Optimum wird bei 20 Aufträgen nicht berechnet."""
+    p = C.PRESETS["Hohe Rüstlast (Werkstatt)"]
+    a = ev.analyse(ev.Settings(n=p["n"], seed=p["seed"], chain_seed=p["chain_seed"], vehicle=p["vehicle"], setup_time=p["setup_time"], n_families=p["n_families"]))
+    near(a.gap_spt, -11.4, 0.05)
+    assert a.optimal is None
+    assert "11,4 % unter dem von WSPT" in C.PRESET_HELP["Hohe Rüstlast (Werkstatt)"]
+
+
+def test_high_setup_spt_stays_above_wspt_on_the_five_sweep_instances():
+    """README: 20 Aufträge, 60 Minuten Rüstzeit: SPT liegt auf jeder der 5 festen Instanzen über WSPT, im Mittel um 18,7 %."""
+    gaps = [ev.analyse(ev.Settings(seed=seed, vehicle="logistik", setup_time=60)).gap_spt for seed in ev.C.SWEEP_SEEDS]
+    assert all(g > 0 for g in gaps)
+    near(sum(gaps) / len(gaps), 18.7, 0.05)
 
 
 def test_wspt_on_the_logistik_vehicle_can_be_strictly_worse_than_the_true_optimum():

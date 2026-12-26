@@ -13,7 +13,7 @@ P_MIN, P_MAX = 1, 100
 WEIGHT_VALUES = (1, 2, 4)
 WEIGHT_PROBS = (0.5, 0.3, 0.2)
 
-# Brute-Force-Vollaufzählung nur bis zu dieser Größe live in der App (9! = 362880, noch < 1 s)
+# Brute-Force-Vollaufzählung nur bis zu dieser Größe live in der App (9! = 362880, noch wenige Sekunden)
 BRUTE_FORCE_MAX_N = 9
 BRUTE_FORCE_SWEEP_N = (2, 3, 4, 5, 6, 7, 8, 9)
 
@@ -42,5 +42,5 @@ PRESET_HELP = {
     "Kleine Instanz (Brute-Force sichtbar)": f"{BRUTE_FORCE_MAX_N} Aufträge: hier läuft die Vollaufzählung aller {BRUTE_FORCE_MAX_N}! Reihenfolgen live mit - WSPT trifft auf jeder getesteten Instanz exakt das Minimum.",
     "Große Instanz (Skalierung)": f"{N_MAX} Aufträge: WSPT bleibt weiterhin beweisbar optimal und braucht nur eine Sortierung (O(n log n)).",
     "Werkstatt/Logistik-Vehikel": "Dieselben Aufträge, aber in Familien mit Rüstzeit beim Wechsel - WSPT kennt diese Rüstzeiten nicht und bleibt dadurch nicht mehr beweisbar optimal.",
-    "Hohe Rüstlast (Werkstatt)": f"Rüstzeit {SETUP_TIME_MAX} Minuten je Familienwechsel: WSPT (ignoriert Rüstzeiten) liegt messbar über dem echten Optimum.",
+    "Hohe Rüstlast (Werkstatt)": f"Rüstzeit {SETUP_TIME_MAX} Minuten je Familienwechsel: Σ wⱼCⱼ liegt bei SPT (ignoriert die Gewichte) hier 11,4 % unter dem von WSPT, das die Rüstzeiten nicht kennt. Ein Optimum wird bei {DEFAULT_N} Aufträgen nicht berechnet.",
 }

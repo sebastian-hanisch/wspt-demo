@@ -216,7 +216,7 @@ st.markdown("---")
 # --- Experimente ------------------------------------------------------------------------------------------------------------------------
 
 st.subheader("🔬 Stimmt der Beweis wirklich? Vollaufzählung gegen WSPT")
-if st.button("Vollaufzählung über n = 2 bis 9 berechnen (dauert etwa 5 Sekunden)", key="opt_start"):
+if st.button("Vollaufzählung über n = 2 bis 9 berechnen (dauert einige Sekunden)", key="opt_start"):
     st.session_state["opt_on"] = True
 if st.session_state.get("opt_on"):
     rows_opt = _optimality()
@@ -226,7 +226,7 @@ if st.session_state.get("opt_on"):
 st.markdown("---")
 
 st.subheader("🔬 Wie teuer ist eine Vollaufzählung wirklich?")
-if st.button("Rechenzeit für n = 2 bis 9 messen (dauert etwa 1 Sekunde)", key="timing_start"):
+if st.button("Rechenzeit für n = 2 bis 9 messen (dauert einige Sekunden)", key="timing_start"):
     st.session_state["timing_on"] = True
 if st.session_state.get("timing_on"):
     rows_t = _timing()
@@ -254,7 +254,7 @@ st.markdown(
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
 | **Die Bearbeitungszeit hängt nicht von der Reihenfolge ab** | Sobald Rüstzeiten zwischen Auftragsfamilien dazukommen (Vehikel „Werkstatt/Logistik“), ist WSPT nicht mehr beweisbar optimal - der Abstand zum echten Optimum wächst mit der Rüstzeit (siehe Experiment oben). | Kein direkter Nachfolger in dieser Linie |
-| **Es gibt keine Fristen** | Wenn zusätzlich zum Gewicht eine Frist dazukommt, wird das Problem NP-schwer - kein einfaches Sortierkriterium reicht mehr. | **Gewichtete Verspätung** (Folgestück) |
+| **Es gibt keine Fristen** | Ist mit Fristen die gewichtete Verspätung Σ wⱼTⱼ das Ziel, ist das Problem stark NP-schwer (Lenstra und Shmoys, Elements of Scheduling). | **Gewichtete Verspätung** (Folgestück) |
 | **Es gibt nur eine Maschine** | Mit mehreren Maschinen wird aus einer Sortierfrage eine Zuordnungs- UND Reihenfolgefrage. | **Johnson-Regel (2 Maschinen), LPT (parallele Maschinen), Job Shop** (Folgestücke) |
 """
 )
@@ -272,7 +272,7 @@ with st.expander("📐 Mathematische Formulierung"):
 eine Reihenfolge $\pi$ legt die Fertigstellungszeit $C_j$ jedes Auftrags fest. Gesucht: $\pi$, das
 $\sum_j w_j C_j$ minimiert.
 
-**Satz (Smith 1956).** WSPT (absteigend nach $w_j / p_j$ sortieren) minimiert $\sum_j w_j C_j$.
+**Satz (Smith 1956, zitiert nach Lenstra und Shmoys, [Elements of Scheduling](https://arxiv.org/abs/2001.06005), Satz 4.1).** WSPT (absteigend nach $w_j / p_j$ sortieren) minimiert $\sum_j w_j C_j$.
 
 **Beweis (Vertauschungsargument).** Sei $\pi$ eine beliebige Reihenfolge, in der zwei benachbarte Aufträge $i$
 vor $j$ mit $w_i/p_i < w_j/p_j$ stehen (existiert, solange $\pi$ nicht WSPT-sortiert ist). Vertauscht man $i$ und
@@ -280,7 +280,7 @@ $j$, ändern sich nur ihre beiden Fertigstellungszeiten. Vorher: $C_i = t + p_i$
 Summe davor), Beitrag $w_i C_i + w_j C_j$. Nachher (j vor i): $C_j' = t + p_j$, $C_i' = t + p_j + p_i$, Beitrag
 $w_j C_j' + w_i C_i'$. Die Differenz ist $w_i p_j - w_j p_i$ - negativ (also eine Verbesserung) genau dann, wenn
 $w_i/p_i < w_j/p_j$. Jede nicht WSPT-sortierte Reihenfolge lässt sich also durch eine solche Vertauschung
-verbessern; WSPT ist der einzige Zustand, an dem keine benachbarte Vertauschung mehr hilft.
+verbessern; an den nach $w_j/p_j$ sortierten Reihenfolgen hilft keine benachbarte Vertauschung mehr.
 
 **Spezialfall.** Für $w_j = 1$ (alle Aufträge gleich wichtig) ist $w_j/p_j = 1/p_j$ - absteigend danach sortieren
 ist dasselbe wie aufsteigend nach $p_j$ sortieren: WSPT fällt exakt auf SPT (Stück 1) zurück.
@@ -289,7 +289,7 @@ ist dasselbe wie aufsteigend nach $p_j$ sortieren: WSPT fällt exakt auf SPT (St
 Für $n \le 9$ zusätzlich die Vollaufzählung aller $n!$ Reihenfolgen als unabhängige Gegenprobe.
 
 **Grenzen.** Rüstzeiten zwischen Auftragsfamilien verletzen dieselbe Voraussetzung wie bei SPT - WSPT bleibt
-dann nur noch eine gute Heuristik, kein Beweis mehr (Vehikel B).
+dann nur noch eine Heuristik ohne Optimalitätsbeweis (Vehikel B).
 
 Implementiert in `wspt_algorithm.py` (WSPT, Brute-Force-Gegenprobe, Rüstzeit-Variante), `wspt_scenario.py`/
 `wspt_scenario_logistik.py` (die zwei Vehikel), `wspt_evaluation.py` (Kennzahlen, Sweep, Optimalitäts- und

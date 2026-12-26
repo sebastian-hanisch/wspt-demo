@@ -1,7 +1,6 @@
 """Vehikel B "Werkstatt/Logistik" der WSPT-Demo: dieselben Aufträge wie Vehikel A (Bearbeitungszeit, Gewicht),
 zusätzlich eine Familie je Auftrag (Werkzeug/Material) und eine sequenzabhängige Rüstzeit beim Familienwechsel
-(dieselbe Idee wie in `spt-scheduling-demo`/`moore-hodgson-demo`, dort bereits Vepsalainen & Morton 1987
-zitiert). Kein neues Zufallsmodell für Bearbeitungszeit/Gewicht - dieselbe Erzeugung wie `wspt_scenario.py`,
+(dieselbe Idee wie in `spt-scheduling-demo`/`moore-hodgson-demo`). Kein neues Zufallsmodell für Bearbeitungszeit/Gewicht - dieselbe Erzeugung wie `wspt_scenario.py`,
 nur um Familie und Rüstmatrix ergänzt, damit ein Vergleich zwischen den Vehikeln nicht an unterschiedlich
 verteilten Grunddaten hängt."""
 

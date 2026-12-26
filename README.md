@@ -7,7 +7,7 @@ Viertes Stück der **Klassische-Scheduling-Theorie-Linie** der "Konzepte"-Reihe 
 **einer** Maschine, Ziel ist die GEWICHTETE Summe der Fertigstellungszeiten zu minimieren ($1||\sum w_j C_j$ in
 der α|β|γ-Notation).
 
-**Einordnung in die Linie:** WSPT (Weighted Shortest Processing Time first, Smith 1956) verallgemeinert SPT
+**Einordnung in die Linie:** WSPT (Weighted Shortest Processing Time first; Smith 1956, zitiert nach Lenstra und Shmoys, [Elements of Scheduling](https://arxiv.org/abs/2001.06005), Satz 4.1) verallgemeinert SPT
 (Stück 1) um Gewichte – absteigend nach dem Verhältnis $w_j / p_j$ sortieren, dasselbe Vertauschungsargument wie
 SPT, nur mit Gewicht. Für $w_j = 1$ (alle Aufträge gleich wichtig) fällt WSPT exakt auf SPT zurück – die Wurzel
 dieser Linie ist ein Sonderfall von WSPT, nicht umgekehrt. SPT selbst (ignoriert Gewichte) ist hier die falsche
@@ -22,23 +22,23 @@ SPT (Wurzel: 1||ΣCⱼ, beweisbar optimal)                                      
  └─ Job Shop (Konvergenzpunkt: Reihenfolge UND Maschinenwahl)                     [Folgestück]
 ```
 
-Ergebnis in Kürze: **WSPT trifft auf jeder getesteten Instanz (n = 2 bis 9) exakt das Minimum der Vollaufzählung
-– der Beweis stimmt.** Bei 20 Aufträgen mit Gewichten 1/2/4 liegt Σ wⱼCⱼ im Mittel bei SPT (das die
+Ergebnis in Kürze: **WSPT trifft auf jeder getesteten Instanz (n = 2 bis 9) exakt das Minimum der Vollaufzählung,
+wie es der Beweis verlangt.** Bei 20 Aufträgen mit Gewichten 1/2/4 liegt Σ wⱼCⱼ im Mittel bei SPT (das die
 Gewichte ignoriert) **18.8 %** und bei einer zufälligen Reihenfolge **86.2 %** über dem von WSPT. Die Vollaufzählung wird schnell
-unpraktikabel: bei 9 Aufträgen braucht sie über eine Sekunde, WSPT bleibt im Mikrosekundenbereich.
+unpraktikabel: bei 9 Aufträgen braucht sie über eine Sekunde (hängt vom Rechner ab), WSPT bleibt im Mikrosekundenbereich.
 **Der ehrliche Bruch (zweifach):** sobald Rüstzeiten zwischen Auftragsfamilien dazukommen (Vehikel
 Werkstatt/Logistik), setzt der Beweis nicht mehr – WSPT liegt im Mittel messbar über dem echten Optimum, und der
-Abstand wächst mit der Rüstzeit (0 % bei 0 Minuten, **30.3 %** bei 60 Minuten). Auf diesem Vehikel ist WSPT sogar
+Abstand wächst mit der Rüstzeit (0 % bei 0 Minuten, **30.3 %** bei 60 Minuten; 8 Aufträge, 3 Familien, Mittel über 5 feste Instanzen). Auf diesem Vehikel ist WSPT sogar
 nicht mehr GARANTIERT besser als SPT: bei einer der getesteten Instanzen (Seed 40, 20 Aufträge, 60 Minuten
 Rüstzeit) liegt Σ wⱼCⱼ der simplen, gewichts-blinden Regel SPT **11.4 % unter** dem von WSPT – ein Fund, den die App
 ehrlich zeigt statt zu verstecken.
 
-| Frage | Ergebnis (Mittel über 5 feste Instanzen, Seeds 100000–100004, mit je 3 Ketten-Seeds) |
+| Frage | Ergebnis (feste Instanzen: Seeds 100000–100004) |
 |---|---|
-| Standardfall (20 Aufträge) | ✅ Σ wⱼCⱼ liegt bei SPT **18.8 %** und bei einer zufälligen Reihenfolge **86.2 %** über dem von WSPT |
-| **Beweis gegen Vollaufzählung** | ✅ **100 %** Trefferquote bei n = 2 bis 9 – kein einziger Fall, in dem WSPT nicht das Minimum trifft |
-| **Rechenzeit** | ➖ Vollaufzählung bei n = 9 bereits über 1000 ms, WSPT im Mikrosekundenbereich |
-| **Vehikel Werkstatt/Logistik** | ❌ Rüstzeit 0/5/15/30/60 Minuten: WSPT liegt **0/0.7/4.6/13.9/30.3 %** über dem echten Optimum – im Einzelfall kann WSPT sogar schlechter als SPT abschneiden |
+| Standardfall (20 Aufträge, Mittel über 5 Instanzen mit je 3 Ketten-Seeds) | ✅ Σ wⱼCⱼ liegt bei SPT **18.8 %** und bei einer zufälligen Reihenfolge **86.2 %** über dem von WSPT |
+| **Beweis gegen Vollaufzählung** | ✅ **100 %** Trefferquote bei n = 2 bis 9 (je 5 Instanzen) |
+| **Rechenzeit** (eine Instanz, Seed 40; hängt vom Rechner ab) | ➖ Vollaufzählung bei n = 9 bereits über 1000 ms, WSPT im Mikrosekundenbereich |
+| **Vehikel Werkstatt/Logistik** (8 Aufträge, 3 Familien, Mittel über 5 Instanzen) | ❌ Rüstzeit 0/5/15/30/60 Minuten: WSPT liegt **0/0.7/4.6/13.9/30.3 %** über dem echten Optimum – im Einzelfall kann WSPT sogar schlechter als SPT abschneiden |
 | **Spezialfall** | ✅ Gleiche Gewichte ($w_j=1$ für alle $j$): WSPT-Reihenfolge ist bitidentisch mit SPT (per Test belegt) |
 
 ## Was die Demo zeigt
@@ -65,7 +65,7 @@ selbst ist deterministisch).
   Vorbereitung für später, sondern die Hauptgröße. Keine Fälligkeiten (1||Σwⱼ Cⱼ kennt keine Fristen).
 - **Werkstatt/Logistik** (`wspt_scenario_logistik.py`): dieselben Bearbeitungszeiten/Gewichte, aber jeder
   Auftrag gehört zu einer Familie; ein Familienwechsel kostet eine feste Rüstzeit (dieselbe Idee wie in
-  `spt-scheduling-demo`/`moore-hodgson-demo`, dort bereits Vepsalainen & Morton 1987 zitiert). Rüstzeit 0
+  `spt-scheduling-demo`/`moore-hodgson-demo`). Rüstzeit 0
   kollabiert exakt zum neutralen Vehikel (per Test belegt).
 - Wie die ganze Linie: **zwei echte, unabhängige Generatoren** statt eines einzigen mit Sonderfall (bewusste
   Abweichung vom sonst üblichen Website-Muster, siehe `spt-scheduling-demo`).
@@ -84,15 +84,15 @@ selbst ist deterministisch).
 
 - **Vorab-Vermutung: "WSPT bleibt zumindest besser als SPT, auch wenn der Beweis nicht mehr gilt"** – **widerlegt
   im Einzelfall**: bei hoher Rüstlast (Seed 40, n=20, Rüstzeit 60) liegt Σ wⱼCⱼ der
-  einfacheren, gewichts-blinden Regel SPT 11.4 % unter dem von WSPT. Über die 5 festen Sweep-Instanzen gemittelt gewinnt WSPT zwar weiterhin
-  meistens, aber "meistens" ist eben keine Garantie mehr, sobald der Beweis (der keine Rüstzeiten kennt) nicht
+  einfacheren, gewichts-blinden Regel SPT 11.4 % unter dem von WSPT. Auf den 5 festen Sweep-Instanzen (20 Aufträge,
+  60 Minuten) liegt SPT dagegen in jeder Instanz über WSPT, im Mittel um 18,7 %. Dort ist WSPT also besser, aber ohne Garantie, sobald der Beweis (der keine Rüstzeiten kennt) nicht
   mehr gilt – genau der Punkt der Vehikel-B-Idee dieser Linie.
 - **Ein Streamlit-Frontend/Backend-Desync gefunden und behoben:** der Rüstzeit-Regler wird nur auf dem
   Werkstatt/Logistik-Vehikel gezeichnet; ein Wert, der in einem Lauf OHNE den Regler in dessen Widget-Zustand
   gesetzt wird, erschien beim nächsten Zeichnen als Mindestwert im Regler, während die App intern weiterhin mit
   dem echten Wert rechnete (nur im echten Browser sichtbar, nicht in AppTest). Behoben mit dem
   `seed_widget`/`KEPT`-Muster, das auch an anderer Stelle im Portfolio für genau dieses Problem verwendet wird.
-- **Die Vollaufzählung ist die einzige echte Gegenprobe**, aber praktisch nur bis $n \approx 9$ nutzbar – ab dort
+- **Die Vollaufzählung ist in der App die Gegenprobe**, aber praktisch nur bis $n \approx 9$ nutzbar – ab dort
   vertraut die Demo dem Beweis (Vertauschungsargument) statt einer weiteren Vollaufzählung.
 - **Synthetische Instanzen:** Bearbeitungszeiten gleichverteilt, Gewichte aus einer festen Verteilung, keine
   Präzedenzen, ein Auftrag = eine Operation. Zeiten hängen vom Rechner ab, nur die Größenordnung zählt.
