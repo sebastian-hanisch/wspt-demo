@@ -67,6 +67,19 @@ Auch das ist **beweisbar optimal**, mit demselben Vertauschungsargument wie SPT,
 SPT ist der Spezialfall $w_j = 1$ für alle $j$ - WSPT verallgemeinert die Wurzel dieser Linie.
 """
 )
+
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/wichtigstes-zuerst-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Mehrere Aufträge warten auf eine Maschine, und manche sind wichtiger als andere. Wer das Wichtigste zuerst erledigt, lässt womöglich viele kleine, nicht ganz so wichtige Arbeiten lange warten. Die **Smith-Regel** (auch **WSPT**) fragt deshalb: Wie viel Wichtigkeit wird je Minute Arbeit erledigt? Der Auftrag mit dem größten Wert kommt zuerst.
+
+Solange alle Aufträge bereitliegen und der Wechsel zwischen ihnen keine Zeit kostet, ist bewiesen, dass keine Reihenfolge besser ist. Gemessen wird dabei die Wartezeit jedes Auftrags, mal seiner Wichtigkeit, alles zusammengezählt. Kostet der Wechsel zwischen Auftragsarten Rüstzeit, gilt der Beweis nicht mehr. Die Demo zeigt beides.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/wichtigstes-zuerst-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
 st.caption(
     "Viertes Stück der Konzepte-Linie „Klassische Scheduling-Theorie“ - verallgemeinert SPT (Stück 1) um Gewichte. "
     "Zwei Vehikel: **Neutral** (Aufträge mit Bearbeitungszeit und Gewicht) und **Werkstatt/Logistik** (dieselben "
@@ -266,6 +279,27 @@ st.caption(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/wichtigstes-zuerst-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind $n$ Aufträge mit Bearbeitungszeiten $p_j$ und Gewichten $w_j$ auf einer Maschine. Gesucht ist eine Reihenfolge, bei der die gewichtete Summe der Fertigstellungszeiten $\sum_j w_j C_j$ möglichst klein ist.
+
+| Symbol | Bedeutung |
+|---|---|
+| $n$ | Zahl der Aufträge |
+| $p_j$ | Bearbeitungszeit des Auftrags $j$ |
+| $w_j$ | Gewicht des Auftrags $j$ (seine Wichtigkeit) |
+| $C_j$ | Fertigstellungszeit des Auftrags $j$ |
+| $\pi$ | Reihenfolge, in der die Aufträge bearbeitet werden |
+| $i$, $j$ | zwei benachbarte Aufträge, $i$ steht vor $j$ |
+| $t$ | Summe der Bearbeitungszeiten aller Aufträge vor den beiden |
+| $C_i'$, $C_j'$ | Fertigstellungszeiten nach dem Vertauschen |
+| $n!$ | Zahl aller möglichen Reihenfolgen |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/wichtigstes-zuerst-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Problem** ($1||\sum w_j C_j$): $n$ Aufträge mit Bearbeitungszeit $p_j$ und Gewicht $w_j$ auf einer Maschine;
